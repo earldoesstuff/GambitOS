@@ -47,7 +47,6 @@ namespace lift {
     void manual_cascade() {
         if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
             lift::motors.move_voltage(12000);
-
         }
         else if ((master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) && (lift_override == true)) {
             lift::motors.move_voltage(-9000);

@@ -23,9 +23,10 @@ Left - Reset Cascade Position
 */
 
 void autonomous() {
-    skills();
+    //skills();
     //one_pin_loader_side();
-    //one_pin_blank_side();
+    
+    one_pin_blank_side();   
 }
 
 
@@ -45,4 +46,3 @@ void opcontrol() {
     }
    
 }
-

@@ -14,7 +14,6 @@ namespace intake {
         }
         else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
             intake::intake_motor.move_voltage(-12000);
-            wrist::angle(-100, 500);
         }
         else {
             intake::intake_motor.move_voltage(0);

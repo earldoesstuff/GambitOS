@@ -7,13 +7,13 @@ void one_pin_loader_side() {
     lift::move(150, 1000);
     wrist::intake_motor.move_voltage(-4000);
     drive::chassis.waitUntilDone();
-    drive::chassis.moveToPoint(-66, -7.5, 1000, { .maxSpeed=80, .minSpeed = 50,});//roller hit 1
+    drive::chassis.moveToPoint(-66, -7.5, 1000, { .maxSpeed=50, .minSpeed = 30,});//roller hit 1
     drive::chassis.waitUntilDone();
     pros::delay(125);
     drive::chassis.moveToPoint(-54, -7.5, 1000, {.forwards = false});
     drive::chassis.waitUntilDone();
     pros::delay(125);
-    drive::chassis.moveToPoint(-66, -7.5, 1000, {.maxSpeed=80, .minSpeed = 50, }); //roller hit 2
+    drive::chassis.moveToPoint(-66, -7.5, 1000, {.maxSpeed=50, .minSpeed = 30, }); //roller hit 2
     drive::chassis.waitUntilDone();
     pros::delay(125);
     drive::chassis.moveToPoint(-54, -7.5, 1500, {.forwards = false, .maxSpeed=60});
@@ -59,13 +59,13 @@ void one_pin_blank_side() {
     lift::move(150, 1000);
     wrist::intake_motor.move_voltage(-4000);
     drive::chassis.waitUntilDone();
-    drive::chassis.moveToPoint(-66, -7.5, 1000, { .maxSpeed=80, .minSpeed = 50,});//roller hit 1
+    drive::chassis.moveToPoint(-66, -7.5, 1000, { .maxSpeed=50, .minSpeed = 30,});//roller hit 1
     drive::chassis.waitUntilDone();
     pros::delay(125);
     drive::chassis.moveToPoint(-54, -7.5, 1000, {.forwards = false});
     drive::chassis.waitUntilDone();
     pros::delay(125);
-    drive::chassis.moveToPoint(-66, -7.5, 1000, {.maxSpeed=80, .minSpeed = 50, }); //roller hit 2
+    drive::chassis.moveToPoint(-66, -7.5, 1000, {.maxSpeed=50, .minSpeed = 30, }); //roller hit 2
     drive::chassis.waitUntilDone();
     pros::delay(125);
     drive::chassis.moveToPoint(-51, -7.5, 1500, {.forwards = false, .maxSpeed=60});

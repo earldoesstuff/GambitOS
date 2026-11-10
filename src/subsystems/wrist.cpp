@@ -33,7 +33,7 @@ namespace wrist {
             intake_motor.move_voltage(12000);
         }
         else if (claw_intaking == true) {
-            intake_motor.move_voltage(-4000);
+            intake_motor.move_voltage(-5000);
         }
         else {
             intake_motor.move_voltage(0);
