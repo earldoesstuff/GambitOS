@@ -91,44 +91,34 @@ namespace lift {
 }
 
 namespace claw {
-    void init() {
-
-    }
     pros::Motor claw_motor({8});
-    void open() {
-        claw::claw_motor.move_voltage(-12000);
-    }
-    void close() {
-        claw::claw_motor.move_voltage(2000);
-    }
-    void intake() {
-        claw::claw_motor.move_voltage(12000);
-    }
+
+
+    void init() {}
+    
     void manual_control() {
         if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)) {
-            claw::open();
+            claw::claw_motor.move_voltage(-12000);
         }
-        else if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
-            while (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
-                claw::intake();
-                pros::delay(10);
-            }
-        claw::close();
+        else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+            claw::claw_motor.move_voltage(12000);
         }
         else {
-            claw::claw_motor.move_voltage(0);
+            claw::claw_motor.move_voltage(3000);
         }
     }
     void control() {
         while (true) {
-            manual_control();
+            claw::manual_control();
         pros::delay(10);
         }
     }
 }
 
 namespace toggle {
-    pros::Motor toggle_motor({});
+    pros::Motor toggle_motor({7});
+
+    void init() {}
     void once() {
         toggle::toggle_motor.set_zero_position(0);
         toggle::toggle_motor.move_absolute(90, 127);
@@ -147,7 +137,7 @@ namespace toggle {
     }
     void control() {
         while (true) {
-            manual_control();
+            toggle::manual_control();
         pros::delay(10);
         }
     }

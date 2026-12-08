@@ -6,8 +6,8 @@
 
 namespace wrist {
 /*--------------------------DECLARATIONS---------------------------*/  
-    pros::Motor angle_motor({-19}); //wrist motor declaration
-    pros::Motor intake_motor({18});
+    pros::Motor angle_motor({}); //wrist motor declaration
+    pros::Motor intake_motor({});
     const double wrist_error = 1.0;
     bool claw_intaking = true;
     lemlib::PID wrist_pid(1.5, 0.0, 2.5, 5, false); //creates lemlib constructor for wrist pid

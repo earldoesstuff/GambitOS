@@ -8,7 +8,8 @@ void initialize() {
     
     drive::init();
     lift::init();
-    wrist::init();
+    claw::init();
+    toggle::init();
 }
 
 /*
@@ -25,18 +26,15 @@ Left - Reset Cascade Position
 void autonomous() {
     //skills();
     //one_pin_loader_side();
-    
-    one_pin_blank_side();   
+    test();
+
 }
 
 
 void opcontrol() {
     pros::Task drive_task(drive::control, TASK_PRIORITY_DEFAULT + 4);
     pros::Task lift_task(lift::control, TASK_PRIORITY_DEFAULT + 3);
-    pros::Task wrist_task(wrist::control, TASK_PRIORITY_DEFAULT + 2);
-    pros::Task intake_task(intake::control, TASK_PRIORITY_DEFAULT + 1); 
-    wrist::reset_position();
-    drive::chassis.setPose(-63, -7.5, 270);
+    pros::Task claw_task(claw::control, TASK_PRIORITY_DEFAULT + 2);
     //lift::motors.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
     while (true) {
         if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {

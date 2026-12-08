@@ -1,7 +1,7 @@
 #include "main.h"
 
 namespace intake {
-    pros::Motor intake_motor({-15});
+    pros::Motor intake_motor({});
 
     void loading_state() {
         lift::move(130, 1000);

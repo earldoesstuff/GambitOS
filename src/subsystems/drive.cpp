@@ -1,8 +1,8 @@
 #include "main.h"
 #include "subsystems/drive.hpp"
 
-#define LEFT_MOTORS {-11, 12, 13}
-#define RIGHT_MOTORS {-18, -19, 20} //flipped
+#define LEFT_MOTORS {11, -12, -13}
+#define RIGHT_MOTORS {18, 19,-20} //flipped
 
 namespace drive {
 
@@ -24,7 +24,7 @@ namespace drive {
     lemlib::ControllerSettings lateral_controller(
                                                 9.5, // proportional gain (kP) //temp change from 11.5
                                                 0, // integral gain (kI)
-                                                29, // derivative gain (kD)
+                                                0, // derivative gain (kD)
                                                 3, // anti windup
                                                 1, // small error range, in inches
                                                 100, // small error range timeout, in milliseconds
@@ -70,7 +70,7 @@ namespace drive {
         while (true) {
             int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
             int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
-            chassis.arcade(leftY, rightX, true, 0.7);
+            chassis.arcade(leftY, -rightX, true, 0.7);
             //chassis.arcade((-1 * controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X)), controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y), true, 0.7);
         pros::delay(10);
         }

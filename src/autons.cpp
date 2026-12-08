@@ -120,3 +120,8 @@ void skills() {
     drive::chassis.moveToPoint(-5
     , 0, 4000);
 }
+void test(){
+
+    drive::chassis.setPose(0,0,0);
+    drive::chassis.moveToPoint(0,48,10000);
+}
