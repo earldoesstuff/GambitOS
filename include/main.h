@@ -39,7 +39,6 @@
 #include "subsystems/wrist.hpp"
 #include "subsystems/drive.hpp"
 #include "subsystems/lift.hpp"
-#include "subsystems/pneumatics.hpp"
 #include "subsystems/intake.hpp"
 #include "autons.hpp"
 #include <iostream>

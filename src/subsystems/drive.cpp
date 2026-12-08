@@ -1,8 +1,8 @@
 #include "main.h"
 #include "subsystems/drive.hpp"
 
-#define LEFT_MOTORS {-8, 9, 10}
-#define RIGHT_MOTORS {-5, -6, 7} //flipped
+#define LEFT_MOTORS {-11, 12, 13}
+#define RIGHT_MOTORS {-18, -19, 20} //flipped
 
 namespace drive {
 
@@ -16,7 +16,7 @@ namespace drive {
 
     lemlib::Drivetrain drivetrain(&right_motor_group, &left_motor_group, 10.5, lemlib::Omniwheel::NEW_275, 450, 8); //switched right and left
     
-    pros::Imu imu(20);
+    pros::Imu imu(3);
 
     lemlib::OdomSensors sensors(nullptr, nullptr, nullptr, nullptr, &imu);
 

@@ -8,4 +8,18 @@ namespace lift {
     void startup();
     extern pros::MotorGroup motors;
 }
+namespace claw {
+    void init();
+    void open();
+    void close();
+    void intake();
+    void control();
+    extern pros::Motor claw_motor;
+}
+namespace toggle {
+    void once();
+    void twice();
+    void control();
+    extern pros::Motor toggle_motor;
+}
 extern pros::Controller master;
