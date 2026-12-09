@@ -8,7 +8,6 @@ void initialize() {
     
     drive::init();
     lift::init();
-    claw::init();
     toggle::init();
 }
 
@@ -35,7 +34,7 @@ void opcontrol() {
     pros::Task drive_task(drive::control, TASK_PRIORITY_DEFAULT + 4);
     pros::Task lift_task(lift::control, TASK_PRIORITY_DEFAULT + 3);
     pros::Task claw_task(claw::control, TASK_PRIORITY_DEFAULT + 2);
-    //lift::motors.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
+    pros::Task toggle_task(toggle::control, TASK_PRIORITY_DEFAULT + 1);
     while (true) {
         if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
         printf("X: %f, Y: %f, Theta: %f\n", drive::chassis.getPose().x, drive::chassis.getPose().y, drive::chassis.getPose().theta);

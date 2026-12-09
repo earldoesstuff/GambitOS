@@ -36,10 +36,9 @@
 
 #include "api.h"
 #include "lemlib/api.hpp"
-#include "subsystems/wrist.hpp"
 #include "subsystems/drive.hpp"
 #include "subsystems/lift.hpp"
-#include "subsystems/intake.hpp"
+#include "subsystems/toggles.hpp"
 #include "autons.hpp"
 #include <iostream>
 #include <vector>

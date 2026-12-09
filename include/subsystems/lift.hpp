@@ -14,8 +14,8 @@ namespace claw {
     extern pros::Motor claw_motor;
 }
 namespace toggle {
-    void once();
-    void twice();
+    void once(double timeout);
+    void twice(double timeout);
     void control();
     void init();
     extern pros::Motor toggle_motor;

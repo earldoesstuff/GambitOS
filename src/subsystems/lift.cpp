@@ -12,7 +12,6 @@ namespace lift {
 
     const double cascade_error = 2.5; //tune
     bool lift_override = false;
-    lemlib::PID cascade_pid(20, 0.0, 0.0, 5, false); //creates lemlib constructor for cascade lift
 
 
 /*-----------------CASCADE PID-----------------------*/
@@ -31,11 +30,6 @@ namespace lift {
             }
             lift::motors.move_voltage((direction * 12000));
             pros::delay(10);
-            /*float current_pos = lift::motors.get_position(); //creates a variable that gets the motor position
-            error = target_pos - current_pos; //determines error
-            float power = cascade_pid.update(error); //gets motor power from pid algorithm
-            lift::motors.move(power);
-            pros::delay(10); //moves motor at required power //runs as a loop every 10 ms*/
         } while ((std::fabs(error) > cascade_error) && (pros::millis() - time <= timeout));
         lift::motors.brake();
     }
@@ -91,20 +85,25 @@ namespace lift {
 }
 
 namespace claw {
-    pros::Motor claw_motor({8});
+    pros::Motor claw_motor({-8});
 
 
-    void init() {}
+    void init() {
+        claw::claw_motor.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+    }
     
     void manual_control() {
-        if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)) {
+        if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
             claw::claw_motor.move_voltage(-12000);
+            pros::delay(10);
         }
         else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
             claw::claw_motor.move_voltage(12000);
+            pros::delay(10);
         }
         else {
             claw::claw_motor.move_voltage(3000);
+            pros::delay(10);
         }
     }
     void control() {
@@ -115,30 +114,3 @@ namespace claw {
     }
 }
 
-namespace toggle {
-    pros::Motor toggle_motor({7});
-
-    void init() {}
-    void once() {
-        toggle::toggle_motor.set_zero_position(0);
-        toggle::toggle_motor.move_absolute(90, 127);
-    }
-    void twice() {
-        toggle::toggle_motor.set_zero_position(0);
-        toggle::toggle_motor.move_absolute(180, 127);
-    }
-    void manual_control() {
-        if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
-            toggle::toggle_motor.move_voltage(12000);
-        }
-        else if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
-            toggle::toggle_motor.move_voltage(-12000);
-        }
-    }
-    void control() {
-        while (true) {
-            toggle::manual_control();
-        pros::delay(10);
-        }
-    }
-}

@@ -1,8 +1,8 @@
 #include "main.h"
 #include "subsystems/drive.hpp"
 
-#define LEFT_MOTORS {11, -12, -13}
-#define RIGHT_MOTORS {18, 19,-20} //flipped
+#define LEFT_MOTORS {-11, 12, 13}
+#define RIGHT_MOTORS {-18, -19,20} //flipped
 
 namespace drive {
 
@@ -70,7 +70,7 @@ namespace drive {
         while (true) {
             int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
             int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
-            chassis.arcade(leftY, -rightX, true, 0.7);
+            chassis.arcade(leftY, rightX, true, 0.7);
             //chassis.arcade((-1 * controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X)), controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y), true, 0.7);
         pros::delay(10);
         }
