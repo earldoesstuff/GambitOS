@@ -9,6 +9,7 @@ void initialize() {
     drive::init();
     lift::init();
     toggle::init();
+    claw::init();
 }
 
 /*

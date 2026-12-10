@@ -105,5 +105,5 @@ void skills() {
 void test(){
 
     drive::chassis.setPose(0,0,0);
-    drive::chassis.moveToPoint(0,48,10000);
+    drive::chassis.turnToHeading(90,10000);
 }
