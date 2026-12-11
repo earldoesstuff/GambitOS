@@ -102,8 +102,18 @@ void skills() {
     drive::chassis.moveToPoint(-5
     , 0, 4000);
 }
-void test(){
+void test() {
+    drive::chassis.setPose(0,-8,0);
+    claw::claw_motor.move_voltage(6000);
+    toggle::once(500);
+    pros::delay(250);
+    toggle::once(500);
+    lift::move(250, 2500);
+    drive::chassis.moveToPoint(0, -24, 1000, {.forwards=false});
+    drive::chassis.turnToHeading(90, 1000);
+    drive::chassis.moveToPoint(-24, -24, 1000, {.forwards=false});
+    lift::move(5, 1000);
+    claw::claw_motor.move_voltage(-12000);
+    drive::chassis.moveToPoint(12, -24, 1000);
 
-    drive::chassis.setPose(0,0,0);
-    drive::chassis.turnToHeading(90,10000);
 }
