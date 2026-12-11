@@ -114,6 +114,15 @@ void test() {
     drive::chassis.moveToPoint(-24, -24, 1000, {.forwards=false});
     lift::move(5, 1000);
     claw::claw_motor.move_voltage(-12000);
-    drive::chassis.moveToPoint(12, -24, 1000);
+    drive::chassis.moveToPoint(-10, -24, 1000);
+    drive::chassis.turnToHeading(30, 1000);
+    drive::chassis.moveToPoint(-24, -38, 800, {.forwards=false});
+    pros::delay(500);
+    drive::chassis.turnToHeading(155, 1000);
+    drive::chassis.moveToPoint(-24, -24, 1000, {.forwards=false});
+
+
+
+
 
 }
